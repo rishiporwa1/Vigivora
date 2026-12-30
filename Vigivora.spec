@@ -2,16 +2,14 @@
 from PyInstaller.utils.hooks import collect_data_files, collect_submodules
 
 datas = [
-    ("frontend", "frontend"),
-    ("backend/yolov8n.onnx", "backend"),
-    ("backend/yolov8n.pt", "backend"),
-    ("backend/face_landmarker.task", "backend"),
-    ("backend/tracker_config.yaml", "backend"),
-    ("backend/detector", "backend/detector"),
-    ("backend/app.py", "backend"),
-    ("backend/config.py", "backend"),
-    ("backend/detector_web.py", "backend"),
-    ("backend/lap.py", "backend"),
+    ("app/ui", "app/ui"),
+    ("app/models", "app/models"),
+    ("app/detector", "app/detector"),
+    ("app/tracker_config.yaml", "app"),
+    ("app/server.py", "app"),
+    ("app/config.py", "app"),
+    ("app/engine.py", "app"),
+    ("app/lap.py", "app"),
 ]
 
 for pkg in ("mediapipe", "ultralytics", "cv2"):
@@ -21,9 +19,9 @@ for pkg in ("mediapipe", "ultralytics", "cv2"):
         pass
 
 hiddenimports = [
-    "app",
+    "server",
     "config",
-    "detector_web",
+    "engine",
     "lap",
     "detector",
     "detector.detector_core",
@@ -46,8 +44,8 @@ hiddenimports = [
 ] + collect_submodules("webview")
 
 a = Analysis(
-    ["desktop_launcher.py"],
-    pathex=["backend"],
+    ["main.py"],
+    pathex=["app"],
     binaries=[],
     datas=datas,
     hiddenimports=hiddenimports,

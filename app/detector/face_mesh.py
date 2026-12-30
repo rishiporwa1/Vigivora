@@ -40,10 +40,12 @@ RIGHT_EYE_RING = [263, 362, 386, 385, 384, 398, 382, 381]
 LEFT_IRIS_CENTER = 468
 RIGHT_IRIS_CENTER = 473
 
-# Locate the .task model bundle — search project root and cwd
+# Locate the .task model bundle — search app/models, app root, and cwd
 def _find_task_model() -> str:
+    app_dir = Path(__file__).resolve().parent.parent
     candidates = [
-        Path(__file__).resolve().parent.parent / "face_landmarker.task",
+        app_dir / "models" / "face_landmarker.task",
+        app_dir / "face_landmarker.task",
         Path.cwd() / "face_landmarker.task",
         Path(__file__).resolve().parent / "face_landmarker.task",
     ]

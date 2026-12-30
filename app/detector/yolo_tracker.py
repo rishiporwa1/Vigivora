@@ -197,9 +197,12 @@ class YOLOTrackerEngine:
         self.model = None
 
         # Prefer ONNX Runtime DirectML GPU if yolov8n.onnx exists
+        app_dir = Path(__file__).resolve().parent.parent
         onnx_path = Path(model_weights).with_suffix('.onnx')
         if not onnx_path.exists():
-            onnx_path = Path(__file__).resolve().parent.parent / "yolov8n.onnx"
+            onnx_path = app_dir / "models" / "yolov8n.onnx"
+        if not onnx_path.exists():
+            onnx_path = app_dir / "yolov8n.onnx"
 
         if onnx_path.exists() and self.device.startswith('dml'):
             try:
@@ -225,9 +228,13 @@ class YOLOTrackerEngine:
         from ultralytics import YOLO
         weights_path = Path(model_weights)
         if not weights_path.exists():
-            candidate = Path(__file__).resolve().parent.parent / model_weights
-            if candidate.exists():
-                weights_path = candidate
+            for candidate in (
+                app_dir / "models" / model_weights,
+                app_dir / model_weights,
+            ):
+                if candidate.exists():
+                    weights_path = candidate
+                    break
         self.model = YOLO(str(weights_path))
         if self.device == 'cuda:0':
             try:

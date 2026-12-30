@@ -41,12 +41,13 @@
 
 ## 🧱 Tech Stack
 
-- **Frontend (`frontend/`)**: Static HTML5, CSS3, Vanilla JavaScript (no build step required).
-- **Backend API (`backend/app.py`)**: Python 3.11+, Flask, Flask-CORS (REST API + MJPEG video stream).
-- **AI / Computer Vision (`backend/detector_web.py` + `backend/detector/`)**:
-  - **YOLOv8n** (`yolov8n.onnx` via ONNX Runtime DirectML, or `yolov8n.pt` via Ultralytics/PyTorch) + **ByteTrack** (`lap.py` SciPy shim) for person & phone tracking.
+- **Desktop Shell (`main.py`)**: `pywebview` (native Windows WebView2 window).
+- **UI (`app/ui/index.html`)**: HTML5, CSS3, Vanilla JavaScript (rendered locally inside the app window).
+- **Local Engine (`app/server.py` + `app/engine.py`)**: Python 3.11+, Flask, Flask-CORS (in-process local API + MJPEG stream on `127.0.0.1:5000`).
+- **AI / Computer Vision (`app/detector/` + `app/models/`)**:
+  - **YOLOv8n** (`yolov8n.onnx` via ONNX Runtime DirectML, or `yolov8n.pt` via Ultralytics/PyTorch) + **ByteTrack** (`app/lap.py` SciPy shim) for person & phone tracking.
   - **MediaPipe Face Landmarker** (`face_landmarker.task`) + **OpenCV `solvePnP`** for 3D head pose & iris gaze tracking.
-- **Storage (`backend/dashboard_data/`)**: Local JSON config/reports and JPEG violation captures.
+- **Storage**: `%LOCALAPPDATA%\Vigivora\dashboard_data` when installed (`app/dashboard_data` when run from source).
 
 ---
 
@@ -54,27 +55,28 @@
 
 ```
 Vigivora/
-├── desktop_launcher.py         # Native desktop app entry point (pywebview + Flask + detector)
-├── Vigivora.spec               # PyInstaller build specification
+├── app/                        # Desktop application source
+│   ├── ui/
+│   │   └── index.html          # Desktop UI rendered in native window
+│   ├── detector/               # Core YOLO + MediaPipe modules
+│   │   ├── __init__.py
+│   │   ├── face_mesh.py
+│   │   ├── yolo_tracker.py
+│   │   └── detector_core.py
+│   ├── models/                 # Bundled ML model weights
+│   │   ├── face_landmarker.task
+│   │   ├── yolov8n.onnx
+│   │   └── yolov8n.pt
+│   ├── server.py               # Embedded local API & MJPEG streaming server
+│   ├── engine.py               # Real-time AI detector engine
+│   ├── config.py               # Configuration manager
+│   ├── lap.py                  # SciPy shim for Ultralytics ByteTrack
+│   └── tracker_config.yaml     # ByteTrack configuration
 ├── installer/
 │   └── vigivora_setup.iss      # Inno Setup 6 script → VigivoraSetup.exe
-├── frontend/
-│   └── index.html              # Desktop UI rendered inside native window
-├── backend/
-│   ├── app.py                  # Embedded local API & MJPEG streaming server
-│   ├── config.py               # Configuration manager (%LOCALAPPDATA%\Vigivora when packaged)
-│   ├── detector_web.py         # Real-time YOLO + MediaPipe detector engine
-│   ├── lap.py                  # SciPy shim for Ultralytics ByteTrack
-│   ├── tracker_config.yaml     # ByteTrack configuration
-│   ├── requirements.txt        # Python dependencies
-│   ├── yolov8n.pt              # YOLOv8n PyTorch weights
-│   ├── yolov8n.onnx            # YOLOv8n ONNX model (DirectML GPU)
-│   ├── face_landmarker.task    # MediaPipe Face Landmarker model
-│   └── detector/               # Core computer vision modules
-│       ├── __init__.py
-│       ├── face_mesh.py
-│       ├── yolo_tracker.py
-│       └── detector_core.py
+├── main.py                     # Desktop app entry point
+├── requirements.txt            # Python dependencies
+├── Vigivora.spec               # PyInstaller build specification
 ├── DESKTOP_SETUP_GUIDE.md      # Packaging & release guide
 ├── SYSTEM_ARCHITECTURE.md      # Architecture reference
 └── README.md
@@ -87,9 +89,9 @@ Vigivora/
 ```powershell
 python -m venv .venv
 .\.venv\Scripts\Activate.ps1
-pip install -r backend\requirements.txt
+pip install -r requirements.txt
 pip install pywebview pyinstaller
-python desktop_launcher.py
+python main.py
 ```
 
 ---

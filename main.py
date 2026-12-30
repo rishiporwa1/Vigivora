@@ -1,6 +1,6 @@
 """
 Vigivora Desktop Application Entry Point
-Launches the Flask API, AI detector engine, and native Windows desktop window.
+Launches the local server, AI detector engine, and native Windows desktop window.
 """
 
 import os
@@ -13,9 +13,9 @@ from pathlib import Path
 import webview
 
 BASE_DIR = Path(getattr(sys, "_MEIPASS", Path(__file__).resolve().parent))
-BACKEND_DIR = BASE_DIR / "backend"
-if str(BACKEND_DIR) not in sys.path:
-    sys.path.insert(0, str(BACKEND_DIR))
+APP_DIR = BASE_DIR / "app"
+if str(APP_DIR) not in sys.path:
+    sys.path.insert(0, str(APP_DIR))
 
 HOST = "127.0.0.1"
 PORT = 5000
@@ -33,9 +33,9 @@ def wait_for_server(host: str, port: int, timeout: float = 25.0) -> bool:
     return False
 
 
-def start_flask():
-    import app as flask_app
-    flask_app.app.run(
+def start_server():
+    import server
+    server.app.run(
         host=HOST,
         port=PORT,
         debug=False,
@@ -44,12 +44,12 @@ def start_flask():
     )
 
 
-def start_detector():
+def start_engine():
     time.sleep(1.5)
     try:
-        import detector_web
-        if hasattr(detector_web, "main"):
-            detector_web.main()
+        import engine
+        if hasattr(engine, "main"):
+            engine.main()
     except Exception as exc:
         print(f"[Vigivora] Detector error: {exc}", flush=True)
 
@@ -72,14 +72,14 @@ def _setup_logging():
 def main():
     _setup_logging()
 
-    flask_thread = threading.Thread(target=start_flask, name="VigivoraAPI", daemon=True)
-    flask_thread.start()
+    server_thread = threading.Thread(target=start_server, name="VigivoraServer", daemon=True)
+    server_thread.start()
 
     if not wait_for_server(HOST, PORT):
-        raise RuntimeError("Vigivora local backend failed to start on 127.0.0.1:5000.")
+        raise RuntimeError("Vigivora local server failed to start on 127.0.0.1:5000.")
 
-    detector_thread = threading.Thread(target=start_detector, name="VigivoraDetector", daemon=True)
-    detector_thread.start()
+    engine_thread = threading.Thread(target=start_engine, name="VigivoraEngine", daemon=True)
+    engine_thread.start()
 
     webview.create_window(
         title="Vigivora — Real-Time Distraction Detection",

@@ -45,7 +45,7 @@ CORS(app)
 system_config = config.load_config()
 
 # ============= CONFIGURATION =============
-FRONTEND_DIR = config.get_resource_dir() / "frontend"
+UI_DIR = config.get_resource_dir() / "app" / "ui"
 
 DATA_DIR = config.get_data_dir()
 DATA_DIR.mkdir(parents=True, exist_ok=True)
@@ -227,20 +227,11 @@ monitor_state.session_start_time = time.time()
 
 @app.route('/')
 def index():
-    """Serve main dashboard if frontend folder is present"""
-    index_file = FRONTEND_DIR / "index.html"
+    """Serve main desktop UI"""
+    index_file = UI_DIR / "index.html"
     if index_file.exists():
-        return send_from_directory(FRONTEND_DIR, "index.html")
-    return jsonify({"service": "Vigivora Backend API", "status": "running"})
-
-
-@app.route('/config.js')
-def frontend_config():
-    """Serve frontend runtime config if frontend folder is present"""
-    cfg_file = FRONTEND_DIR / "config.js"
-    if cfg_file.exists():
-        return send_from_directory(FRONTEND_DIR, "config.js")
-    return Response("window.VIGIVORA_API_BASE = '';", mimetype="application/javascript")
+        return send_from_directory(UI_DIR, "index.html")
+    return jsonify({"service": "Vigivora Local Engine", "status": "running"})
 
 
 @app.route('/api/summary')
