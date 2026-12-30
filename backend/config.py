@@ -6,11 +6,31 @@ Optimized for 18-second video clips with fast, responsive detection.
 
 import json
 import os
+import sys
 from pathlib import Path
 from dataclasses import dataclass, asdict
 from typing import Dict, Any
 
-CONFIG_FILE_PATH = Path(__file__).resolve().parent / "dashboard_data" / "config.json"
+
+def get_resource_dir() -> Path:
+    """Return base directory containing read-only bundled assets (frontend, models)."""
+    if getattr(sys, "frozen", False) and hasattr(sys, "_MEIPASS"):
+        return Path(sys._MEIPASS)
+    return Path(__file__).resolve().parent.parent
+
+
+def get_data_dir() -> Path:
+    """Return writable directory for runtime config, reports, and screenshots."""
+    if getattr(sys, "frozen", False):
+        base = Path(os.environ.get("LOCALAPPDATA", Path.home() / "AppData" / "Local")) / "Vigivora"
+    else:
+        base = Path(__file__).resolve().parent
+    data_dir = base / "dashboard_data"
+    data_dir.mkdir(parents=True, exist_ok=True)
+    return data_dir
+
+
+CONFIG_FILE_PATH = get_data_dir() / "config.json"
 
 @dataclass
 class DistractionConfig:

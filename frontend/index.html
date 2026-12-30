@@ -1236,11 +1236,10 @@
         </div>
     </div>
 
-    <script src="config.js"></script>
     <script>
-        const API_BASE = window.VIGIVORA_API_BASE
-            || new URLSearchParams(window.location.search).get('api')
-            || (window.location.protocol.startsWith('http') ? `${window.location.origin}/api` : 'http://localhost:5000/api');
+        const API_BASE = window.location.protocol.startsWith('http')
+            ? `${window.location.origin}/api`
+            : 'http://127.0.0.1:5000/api';
         const _apiLabelEl = document.getElementById('node-api-label');
         if (_apiLabelEl) _apiLabelEl.textContent = `NODE_API // ${API_BASE}`;
         const REFRESH_INTERVAL = 3000;

@@ -52,6 +52,7 @@ assets/videos/
 # Build / packaging
 dist/
 build/
+installer/output/
 *.egg-info/
 
 # Databases

@@ -45,16 +45,16 @@ CORS(app)
 system_config = config.load_config()
 
 # ============= CONFIGURATION =============
-FRONTEND_DIR = PROJECT_ROOT.parent / "frontend"
+FRONTEND_DIR = config.get_resource_dir() / "frontend"
 
-DATA_DIR = PROJECT_ROOT / "dashboard_data"
-DATA_DIR.mkdir(exist_ok=True)
+DATA_DIR = config.get_data_dir()
+DATA_DIR.mkdir(parents=True, exist_ok=True)
 
 SCREENSHOTS_DIR = DATA_DIR / "screenshots"
-SCREENSHOTS_DIR.mkdir(exist_ok=True)
+SCREENSHOTS_DIR.mkdir(parents=True, exist_ok=True)
 
 REPORTS_DIR = DATA_DIR / "reports"
-REPORTS_DIR.mkdir(exist_ok=True)
+REPORTS_DIR.mkdir(parents=True, exist_ok=True)
 
 # ============= DATA CLASSES =============
 
