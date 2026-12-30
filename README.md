@@ -22,7 +22,7 @@
 ### Uninstalling
 - Open **Windows Settings → Apps → Installed apps → Vigivora → Uninstall**.
 
-> See [DESKTOP_SETUP_GUIDE.md](DESKTOP_SETUP_GUIDE.md) for how `VigivoraSetup.exe` is built and published via GitHub Releases.
+> See [docs/DESKTOP_SETUP_GUIDE.md](docs/DESKTOP_SETUP_GUIDE.md) for how `VigivoraSetup.exe` is built and published via GitHub Releases.
 
 ---
 
@@ -72,13 +72,15 @@ Vigivora/
 │   ├── config.py               # Configuration manager
 │   ├── lap.py                  # SciPy shim for Ultralytics ByteTrack
 │   └── tracker_config.yaml     # ByteTrack configuration
-├── installer/
+├── docs/                       # Documentation
+│   ├── DESKTOP_SETUP_GUIDE.md
+│   └── SYSTEM_ARCHITECTURE.md
+├── installer/                  # Build & installer configuration
+│   ├── Vigivora.spec           # PyInstaller build specification
 │   └── vigivora_setup.iss      # Inno Setup 6 script → VigivoraSetup.exe
 ├── main.py                     # Desktop app entry point
 ├── requirements.txt            # Python dependencies
-├── Vigivora.spec               # PyInstaller build specification
-├── DESKTOP_SETUP_GUIDE.md      # Packaging & release guide
-├── SYSTEM_ARCHITECTURE.md      # Architecture reference
+├── .gitignore
 └── README.md
 ```
 
@@ -99,8 +101,8 @@ python main.py
 ## 📦 Build `VigivoraSetup.exe`
 
 ```powershell
-.\.venv\Scripts\pyinstaller.exe --clean Vigivora.spec
-& "C:\Program Files (x86)\Inno Setup 6\ISCC.exe" installer\vigivora_setup.iss
+.\.venv\Scripts\pyinstaller.exe --clean installer\Vigivora.spec
+& "C:\Users\rishi\AppData\Local\Programs\Inno Setup 6\ISCC.exe" installer\vigivora_setup.iss
 ```
 
 Output installer: `installer\output\VigivoraSetup.exe`

@@ -1,15 +1,19 @@
 # -*- mode: python ; coding: utf-8 -*-
+from pathlib import Path
 from PyInstaller.utils.hooks import collect_data_files, collect_submodules
 
+ROOT = Path(SPECPATH).parent
+APP = ROOT / "app"
+
 datas = [
-    ("app/ui", "app/ui"),
-    ("app/models", "app/models"),
-    ("app/detector", "app/detector"),
-    ("app/tracker_config.yaml", "app"),
-    ("app/server.py", "app"),
-    ("app/config.py", "app"),
-    ("app/engine.py", "app"),
-    ("app/lap.py", "app"),
+    (str(APP / "ui"), "app/ui"),
+    (str(APP / "models"), "app/models"),
+    (str(APP / "detector"), "app/detector"),
+    (str(APP / "tracker_config.yaml"), "app"),
+    (str(APP / "server.py"), "app"),
+    (str(APP / "config.py"), "app"),
+    (str(APP / "engine.py"), "app"),
+    (str(APP / "lap.py"), "app"),
 ]
 
 for pkg in ("mediapipe", "ultralytics", "cv2"):
@@ -44,8 +48,8 @@ hiddenimports = [
 ] + collect_submodules("webview")
 
 a = Analysis(
-    ["main.py"],
-    pathex=["app"],
+    [str(ROOT / "main.py")],
+    pathex=[str(APP)],
     binaries=[],
     datas=datas,
     hiddenimports=hiddenimports,
