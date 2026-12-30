@@ -73,6 +73,7 @@ exe = EXE(
     strip=False,
     upx=False,
     console=False,
+    icon=str(ROOT / "installer" / "vigivora.ico"),
 )
 
 coll = COLLECT(

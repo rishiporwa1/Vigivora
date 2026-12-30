@@ -234,6 +234,12 @@ def index():
     return jsonify({"service": "Vigivora Local Engine", "status": "running"})
 
 
+@app.route('/icon.png')
+def app_icon():
+    """Serve application icon"""
+    return send_from_directory(UI_DIR, "icon.png")
+
+
 @app.route('/api/summary')
 def get_summary():
     """Get current monitoring summary"""
