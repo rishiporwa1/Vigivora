@@ -6,23 +6,39 @@
 
 ## ⬇️ Download & Install (Windows)
 
-[![Download VigivoraSetup.exe](https://img.shields.io/badge/Download-VigivoraSetup.exe-2563EB?style=for-the-badge&logo=windows)](https://github.com/rishiporwa1/Vigivora/releases/latest/download/VigivoraSetup.exe)
+[![Download VigivoraSetup.exe](https://img.shields.io/badge/Download-VigivoraSetup.exe_(v1.0.0)-2563EB?style=for-the-badge&logo=windows)](https://github.com/rishiporwa1/Vigivora/releases/latest/download/VigivoraSetup.exe)
+[![All Releases](https://img.shields.io/badge/GitHub-Releases_Page-181717?style=for-the-badge&logo=github)](https://github.com/rishiporwa1/Vigivora/releases/latest)
 
-### Installation Steps
-1. Click **Download `VigivoraSetup.exe`** above.
-2. Run the downloaded **`VigivoraSetup.exe`** installer.
-   *(If Windows SmartScreen appears for an unsigned build, click **More info → Run anyway**.)*
-3. Follow the Setup Wizard (keep **Create a desktop shortcut** checked).
-4. Click **Finish** — **Vigivora** will launch automatically.
+- **Direct Download (`VigivoraSetup.exe`):** https://github.com/rishiporwa1/Vigivora/releases/latest/download/VigivoraSetup.exe
+- **Latest Release Notes & All Versions:** https://github.com/rishiporwa1/Vigivora/releases
 
-### Running Later
-- Double-click the **Vigivora** shortcut on your **Desktop** or in the **Start Menu**.
-- Closing the Vigivora window cleanly shuts down the app and camera detector.
+### System Requirements
+- **OS:** Windows 10 / Windows 11 (64-bit)
+- **Download Size:** ~378 MB (`VigivoraSetup.exe`)
+- **Disk Space:** ~1 GB free after installation
+- **Hardware:** Webcam or video source (GPU optional; falls back to CPU automatically)
+- **No prerequisites:** Python, Node.js, or browser setup is **not** required
+
+### Step-by-Step Installation
+1. **Download:** Click **Download `VigivoraSetup.exe`** above (or open the [Releases page](https://github.com/rishiporwa1/Vigivora/releases/latest) and download **`VigivoraSetup.exe`** under **Assets**).
+2. **Run Setup:** Double-click the downloaded **`VigivoraSetup.exe`** file.
+   - If Windows SmartScreen shows *"Windows protected your PC"* (unsigned installer), click **More info → Run anyway**.
+3. **Install:** Follow the Setup Wizard prompts. Leave **Create a desktop shortcut** checked.
+4. **Launch:** Click **Finish** — **Vigivora** opens automatically.
+
+### Running & Using Later
+- Double-click the **Vigivora** icon on your **Desktop** or open it from the **Start Menu**.
+- Wait a few seconds on first launch while the AI models load and your camera initializes.
+- Closing the **Vigivora** window cleanly stops the app and releases your camera.
+
+### Updating
+- Download and run the newest **`VigivoraSetup.exe`** from the [Releases page](https://github.com/rishiporwa1/Vigivora/releases/latest) — it updates your existing installation in place.
 
 ### Uninstalling
-- Open **Windows Settings → Apps → Installed apps → Vigivora → Uninstall**.
+- Open **Windows Settings → Apps → Installed apps → Vigivora → Uninstall** (removes the program and shortcuts).
+- User data (saved settings, screenshots, exported reports, and logs) is stored in `%LOCALAPPDATA%\Vigivora\`.
 
-> See [docs/DESKTOP_SETUP_GUIDE.md](docs/DESKTOP_SETUP_GUIDE.md) for how `VigivoraSetup.exe` is built and published via GitHub Releases.
+> **Developers / Maintainers:** See [docs/DESKTOP_SETUP_GUIDE.md](docs/DESKTOP_SETUP_GUIDE.md) for building and publishing new releases.
 
 ---
 
@@ -34,8 +50,8 @@
   - **Head-Crop Fallback Detection**: Automatically crops and upscales person head bounding boxes when full-frame detection misses small/distant faces in wide classroom frames (>90% coverage).
   - **Iris Gaze Tracking**: Measures horizontal and vertical eye gaze displacement.
 - **Optimized for Short Video Clips**: Preset detection thresholds optimized for ~18-second video clips.
-- **Dynamic Dashboard Sensitivity Control**: Modify detection parameters live from the Web UI sliders; settings automatically sync to the running detector.
-- **Glassmorphic Web Dashboard**: Real-time stats, interactive sliders, person timelines, screenshot captures, and JSON report export.
+- **Dynamic Sensitivity Control**: Modify detection parameters live from the app UI sliders; settings automatically sync to the running detector.
+- **Desktop Telemetry Dashboard**: Real-time stats, interactive sliders, person timelines, screenshot captures, and JSON report export inside a native Windows window.
 
 ---
 
@@ -132,5 +148,5 @@ Fine-tune sensitivity live in the Vigivora app UI:
 - `GET /api/config`: Current detection configuration parameters.
 - `POST /api/config`: Dynamically update live detection thresholds.
 - `GET /api/violations`: All recorded violation events with screenshots.
-- `POST /api/report/export`: Save a full JSON report to `dashboard_data/reports/`.
+- `POST /api/report/export`: Save a full JSON report to `%LOCALAPPDATA%\Vigivora\dashboard_data\reports\`.
 - `POST /api/reset`: Reset monitoring session data.
