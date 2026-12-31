@@ -1,5 +1,5 @@
 #define MyAppName "Vigivora"
-#define MyAppVersion "1.0.0"
+#define MyAppVersion "1.0.1"
 #define MyAppPublisher "Vigivora"
 #define MyAppURL "https://github.com/rishiporwa1/Vigivora"
 #define MyAppExeName "Vigivora.exe"
