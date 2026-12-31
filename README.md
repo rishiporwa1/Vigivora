@@ -1,4 +1,8 @@
-# 🎯 Vigivora - Real-Time Distraction Detection System
+<p align="center">
+  <img src="app/ui/icon.png" alt="Vigivora Logo" width="140" />
+</p>
+
+# Vigivora - Real-Time Distraction Detection System
 
 **Vigivora** is a standalone **Windows desktop application** combining **Ultralytics YOLO tracking**, **MediaPipe 3D solvePnP Face Mesh with Camera Perspective Compensation**, and an interactive dashboard — no Python, browser, or terminal required.
 
@@ -73,7 +77,8 @@
 Vigivora/
 ├── app/                        # Desktop application source
 │   ├── ui/
-│   │   └── index.html          # Desktop UI rendered in native window
+│   │   ├── index.html          # Desktop UI rendered in native window
+│   │   └── icon.png            # App logo / UI favicon
 │   ├── detector/               # Core YOLO + MediaPipe modules
 │   │   ├── __init__.py
 │   │   ├── face_mesh.py
@@ -93,7 +98,8 @@ Vigivora/
 │   └── SYSTEM_ARCHITECTURE.md
 ├── installer/                  # Build & installer configuration
 │   ├── Vigivora.spec           # PyInstaller build specification
-│   └── vigivora_setup.iss      # Inno Setup 6 script → VigivoraSetup.exe
+│   ├── vigivora_setup.iss      # Inno Setup 6 script → VigivoraSetup.exe
+│   └── vigivora.ico            # Windows app & installer icon (transparent)
 ├── main.py                     # Desktop app entry point
 ├── requirements.txt            # Python dependencies
 ├── .gitignore
