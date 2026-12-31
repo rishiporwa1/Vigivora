@@ -1,6 +1,10 @@
 # -*- mode: python ; coding: utf-8 -*-
 from pathlib import Path
-from PyInstaller.utils.hooks import collect_data_files, collect_submodules
+from PyInstaller.utils.hooks import (
+    collect_data_files,
+    collect_dynamic_libs,
+    collect_submodules,
+)
 
 ROOT = Path(SPECPATH).parent
 APP = ROOT / "app"
@@ -16,7 +20,14 @@ datas = [
     (str(APP / "lap.py"), "app"),
 ]
 
-for pkg in ("mediapipe", "ultralytics", "cv2"):
+binaries = []
+for pkg in ("torchvision", "onnxruntime"):
+    try:
+        binaries += collect_dynamic_libs(pkg)
+    except Exception:
+        pass
+
+for pkg in ("mediapipe", "ultralytics", "cv2", "torchvision", "onnxruntime"):
     try:
         datas += collect_data_files(pkg)
     except Exception:
@@ -42,6 +53,9 @@ hiddenimports = [
     "scipy.optimize",
     "onnxruntime",
     "mediapipe",
+    "matplotlib",
+    "matplotlib.pyplot",
+    "torchvision.ops",
     "ultralytics",
     "yaml",
     "webview",
@@ -50,13 +64,13 @@ hiddenimports = [
 a = Analysis(
     [str(ROOT / "main.py")],
     pathex=[str(APP)],
-    binaries=[],
+    binaries=binaries,
     datas=datas,
     hiddenimports=hiddenimports,
     hookspath=[],
     hooksconfig={},
     runtime_hooks=[],
-    excludes=["tkinter", "matplotlib"],
+    excludes=["tkinter"],
     noarchive=False,
 )
 
